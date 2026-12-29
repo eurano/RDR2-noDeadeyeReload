@@ -31,7 +31,21 @@ static int storedPreviousAmmoInClip = -1;
 bool gotRight = false;
 bool gotLeft = false;
 
+
+bool isMissionActive() {
+	bool flag = false;
+    if (GAMEPLAY::GET_MISSION_FLAG() == true) {
+		flag = true;
+    }
+    return flag;
+}
+
+
 void update() {
+
+    if (isMissionActive()) 
+        return;
+
     Player player = PLAYER::PLAYER_ID();
     Ped playerPed = PLAYER::PLAYER_PED_ID();
     bool deadEyeActive = PLAYER::_0xB16223CB7DA965F0(player);
@@ -45,7 +59,7 @@ void update() {
     bool hasWeapon = WEAPON::GET_CURRENT_PED_WEAPON(playerPed, &currentWeapon, true, 0, false);
 
     bool isPreviousBow = WEAPON::_0xC4DEC3CA8C365A5D(previousWeaponHash);
-	bool isPreviousThrowable = WEAPON::_0x30E7C16B12DA8211(previousWeaponHash);
+    bool isPreviousThrowable = WEAPON::_0x30E7C16B12DA8211(previousWeaponHash);
 
     if (hasWeapon) {
         WEAPON::GET_AMMO_IN_CLIP(playerPed, &currentAmmoInClip, currentWeapon);
